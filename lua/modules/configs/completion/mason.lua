@@ -1,6 +1,10 @@
 local M = {}
 
 M.setup = function()
+	-- Keep shutdown cleanup available if Lazy replaces this plugin and its clone fails.
+	require("mason-core.terminator")
+	require("mason-core.async.control")
+
 	local icons = {
 		ui = require("modules.utils.icons").get("ui", true),
 		misc = require("modules.utils.icons").get("misc", true),
