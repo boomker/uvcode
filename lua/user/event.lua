@@ -1,3 +1,5 @@
+require("user.filetypes")
+
 vim.api.nvim_create_augroup("StickyBuf", { clear = true })
 vim.api.nvim_create_autocmd("BufWinEnter", {
 	group = "StickyBuf",
@@ -18,6 +20,20 @@ vim.api.nvim_create_autocmd("ExitPre", {
 	desc = "Set cursor back to beam when leaving Neovim.",
 })
 
+vim.api.nvim_create_autocmd("BufEnter", {
+	group = vim.api.nvim_create_augroup("UserFileDirectory", { clear = true }),
+	callback = function(args)
+		local name = vim.api.nvim_buf_get_name(args.buf)
+		if vim.bo[args.buf].buftype ~= "" or name == "" or name:match("^%w[%w+.-]*://") then
+			return
+		end
+		local directory = vim.fn.fnamemodify(name, ":p:h")
+		if vim.fn.isdirectory(directory) == 1 then
+			vim.cmd.lcd(vim.fn.fnameescape(directory))
+		end
+	end,
+})
+
 vim.api.nvim_create_user_command("ClearRegisters", function()
 	for i = string.byte("a"), string.byte("z") do
 		vim.fn.setreg(string.char(i), "")
@@ -29,7 +45,6 @@ end, {})
 
 local definitions = {
 	bufs = {
-		{ "BufEnter", "*", "silent! lcd %:p:h" },
 		{ "FileType", "markdown,tex,bib", "set wrap" },
 		{ "BufWritePre", "COMMIT_EDITMSG", "setlocal noundofile" },
 	},

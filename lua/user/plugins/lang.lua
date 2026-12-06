@@ -14,23 +14,31 @@ lang["bezhermoso/tree-sitter-ghostty"] = {
 }
 
 lang["linux-cultist/venv-selector.nvim"] = {
+	event = "VeryLazy",
 	opts = {
 		options = {
 			enable_default_searches = false,
+			on_venv_activate_callback = function()
+				require("user.python_env").remember()
+			end,
 		},
 		search = {
 			cwd_venvs = {
-				command = "/opt/homebrew/bin/fd '/bin/python$' '$CWD' --full-path --color never",
+				command = "fd '/bin/python$' '$CWD' --full-path --hidden --no-ignore --color never",
 			},
 			ws_venvs = {
-				command = "/opt/homebrew/bin/fd '/bin/python$' '$WORKSPACE_PATH' --full-path --color never",
+				command = "fd '/bin/python$' '$WORKSPACE_PATH' --full-path --hidden --no-ignore --color never",
 			},
 		},
 	},
-	ft = "python", -- Load when opening Python files
+	ft = "python",
 	keys = {
 		{ "<leader>se", "<cmd>VenvSelect<cr>", desc = "Select venv" },
 	},
+	config = function(_, opts)
+		require("venv-selector").setup(opts)
+		require("user.python_env").setup()
+	end,
 	dependencies = { "neovim/nvim-lspconfig", "nvim-telescope/telescope.nvim", "mfussenegger/nvim-dap-python" },
 }
 

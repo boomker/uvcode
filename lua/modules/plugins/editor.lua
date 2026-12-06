@@ -1,4 +1,5 @@
 local editor = {}
+local config = require("modules.utils").plugin_config
 
 editor["olimorris/persisted.nvim"] = {
 	lazy = true,
@@ -17,7 +18,7 @@ editor["olimorris/persisted.nvim"] = {
 editor["m4xshen/autoclose.nvim"] = {
 	lazy = true,
 	event = "InsertEnter",
-	config = require("editor.autoclose"),
+	config = config("editor.autoclose"),
 }
 editor["pteroctopus/faster.nvim"] = {
 	lazy = false,
@@ -38,7 +39,7 @@ editor["ojroques/nvim-bufdel"] = {
 editor["folke/flash.nvim"] = {
 	lazy = true,
 	event = { "CursorHold", "CursorHoldI" },
-	config = require("editor.flash"),
+	config = config("editor.flash"),
 }
 editor["numToStr/Comment.nvim"] = {
 	lazy = true,
@@ -48,7 +49,7 @@ editor["numToStr/Comment.nvim"] = {
 editor["sindrets/diffview.nvim"] = {
 	lazy = true,
 	cmd = { "DiffviewOpen", "DiffviewClose" },
-	config = require("editor.diffview"),
+	config = config("editor.diffview"),
 }
 editor["echasnovski/mini.align"] = {
 	lazy = true,

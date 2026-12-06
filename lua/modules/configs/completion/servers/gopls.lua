@@ -1,7 +1,7 @@
 -- https://github.com/neovim/nvim-lspconfig/blob/master/lua/lspconfig/configs/gopls.lua
 return {
 	cmd = { "gopls", "-remote.debug=:0", "-remote=auto" },
-	filetypes = { "go", "gomod", "gosum", "gotmpl", "gohtmltmpl", "gotexttmpl" },
+	filetypes = { "go", "gomod", "gowork", "gosum", "gotmpl", "gohtmltmpl", "gotexttmpl" },
 	flags = { allow_incremental_sync = true, debounce_text_changes = 500 },
 	capabilities = {
 		textDocument = {
@@ -29,6 +29,7 @@ return {
 	},
 	settings = {
 		gopls = {
+			templateExtensions = { "gotmpl", "gohtmltmpl", "gotexttmpl" },
 			staticcheck = true,
 			semanticTokens = true,
 			usePlaceholders = true,

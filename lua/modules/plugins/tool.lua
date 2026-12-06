@@ -1,4 +1,5 @@
 local tool = {}
+local config = require("modules.utils").plugin_config
 local settings = require("core.settings")
 
 tool["tpope/vim-fugitive"] = {
@@ -54,7 +55,7 @@ tool["akinsho/toggleterm.nvim"] = {
 		"ToggleTermSendCurrentLine",
 		"ToggleTermSendVisualSelection",
 	},
-	config = require("tool.toggleterm"),
+	config = config("tool.toggleterm"),
 }
 tool["folke/trouble.nvim"] = {
 	lazy = true,
@@ -64,7 +65,7 @@ tool["folke/trouble.nvim"] = {
 tool["folke/which-key.nvim"] = {
 	lazy = true,
 	event = { "CursorHold", "CursorHoldI" },
-	config = require("tool.which-key"),
+	config = config("tool.which-key"),
 }
 tool["gelguy/wilder.nvim"] = {
 	lazy = true,
@@ -97,7 +98,7 @@ tool["ibhagwan/fzf-lua"] = {
 tool["nvim-telescope/telescope.nvim"] = {
 	lazy = true,
 	cmd = "Telescope",
-	config = require("tool.telescope"),
+	config = config("tool.telescope"),
 	dependencies = {
 		{ "nvim-lua/plenary.nvim" },
 		{ "nvim-tree/nvim-web-devicons" },

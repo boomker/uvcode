@@ -42,11 +42,11 @@ return function()
 		highlights = {},
 	}
 
-	if vim.g.colors_name:find("catppuccin") then
+	if (vim.g.colors_name or ""):find("catppuccin") then
 		local cp = require("modules.utils").get_palette() -- Get the palette.
 
 		local catppuccin_hl_overwrite = {
-			highlights = require("catppuccin.groups.integrations.bufferline").get({
+			highlights = require("catppuccin.special.bufferline").get_theme({
 				styles = { "italic", "bold" },
 				custom = {
 					all = {

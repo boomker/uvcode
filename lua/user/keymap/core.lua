@@ -1,5 +1,5 @@
 local bind = require("keymap.bind")
-local settings = require("user.settings")
+local settings = require("core.settings")
 local map_cmd = bind.map_cmd
 local map_callback = bind.map_callback
 -- local map_cr = bind.map_cr

@@ -11,7 +11,11 @@ return function()
 
 			-- Disable on parser error
 			local errors = 200
-			vim.treesitter.get_parser():for_each_tree(function(lt)
+			local ok, parser = pcall(vim.treesitter.get_parser)
+			if not ok or not parser then
+				return nil
+			end
+			parser:for_each_tree(function(lt)
 				if lt:root():has_error() and errors >= 0 then
 					errors = errors - 1
 				end

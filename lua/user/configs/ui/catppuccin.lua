@@ -102,10 +102,10 @@ return function()
 			all = function(cp)
 				return {
 					-- For base configs
-					NormalFloat = { fg = cp.text, bg = transparent_background and cp.none or cp.mantle },
+					NormalFloat = { fg = cp.text, bg = cp.mantle },
 					FloatBorder = {
 						fg = transparent_background and cp.blue or cp.mantle,
-						bg = transparent_background and cp.none or cp.mantle,
+						bg = cp.mantle,
 					},
 					CursorLineNr = { fg = cp.green },
 
@@ -116,7 +116,8 @@ return function()
 					DiagnosticVirtualTextHint = { bg = cp.none },
 					LspInfoBorder = { link = "FloatBorder" },
 
-					-- For mason.nvim
+					-- For plugin managers
+					LazyNormal = { link = "NormalFloat" },
 					MasonNormal = { link = "NormalFloat" },
 
 					-- For indent-blankline
@@ -124,15 +125,15 @@ return function()
 					IblScope = { fg = cp.surface2, style = { "bold" } },
 
 					-- For nvim-cmp and wilder.nvim
-					Pmenu = { fg = cp.overlay2, bg = transparent_background and cp.none or cp.base },
-					PmenuBorder = { fg = cp.surface1, bg = transparent_background and cp.none or cp.base },
+					Pmenu = { fg = cp.overlay2, bg = cp.base },
+					PmenuBorder = { fg = cp.surface1, bg = cp.base },
 					PmenuSel = { bg = cp.green, fg = cp.base },
 					CmpItemAbbr = { fg = cp.overlay2 },
 					CmpItemAbbrMatch = { fg = cp.blue, style = { "bold" } },
 					CmpDoc = { link = "NormalFloat" },
 					CmpDocBorder = {
 						fg = transparent_background and cp.surface1 or cp.mantle,
-						bg = transparent_background and cp.none or cp.mantle,
+						bg = cp.mantle,
 					},
 
 					-- For fidget
@@ -160,16 +161,6 @@ return function()
 					-- PersistedTelescopeDir = { link = "Directory" },
 					-- PersistedTelescopeSelected = { fg = cp.maroon },
 					PersistedTelescopeBranch = { fg = cp.maroon },
-
-					-- For glance.nvim
-					GlanceWinBarFilename = { fg = cp.subtext1, style = { "bold" } },
-					GlanceWinBarFilepath = { fg = cp.subtext0, style = { "italic" } },
-					GlanceWinBarTitle = { fg = cp.teal, style = { "bold" } },
-					GlanceListCount = { fg = cp.lavender },
-					GlanceListFilepath = { link = "Comment" },
-					GlanceListFilename = { fg = cp.blue },
-					GlanceListMatch = { fg = cp.lavender, style = { "bold" } },
-					GlanceFoldIcon = { fg = cp.green },
 
 					-- For nvim-treehopper
 					TSNodeKey = {

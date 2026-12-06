@@ -1,9 +1,10 @@
 local ui = {}
+local config = require("modules.utils").plugin_config
 
 ui["goolord/alpha-nvim"] = {
 	lazy = true,
 	event = "BufWinEnter",
-	config = require("ui.alpha"),
+	config = config("ui.alpha"),
 }
 ui["akinsho/bufferline.nvim"] = {
 	lazy = true,
@@ -14,7 +15,7 @@ ui["Jint-lzxy/nvim"] = {
 	lazy = false,
 	branch = "refactor/syntax-highlighting",
 	name = "catppuccin",
-	config = require("ui.catppuccin"),
+	config = config("ui.catppuccin"),
 }
 ui["lewis6991/gitsigns.nvim"] = {
 	lazy = true,
@@ -24,7 +25,7 @@ ui["lewis6991/gitsigns.nvim"] = {
 ui["lukas-reineke/indent-blankline.nvim"] = {
 	lazy = true,
 	event = { "CursorHold", "CursorHoldI" },
-	config = require("ui.indent-blankline"),
+	config = config("ui.indent-blankline"),
 }
 ui["nvim-lualine/lualine.nvim"] = {
 	lazy = true,
@@ -39,7 +40,7 @@ ui["karb94/neoscroll.nvim"] = {
 ui["rcarriga/nvim-notify"] = {
 	lazy = true,
 	event = "VeryLazy",
-	config = require("ui.notify"),
+	config = config("ui.notify"),
 }
 ui["folke/paint.nvim"] = {
 	lazy = true,

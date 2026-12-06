@@ -59,9 +59,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 -- Start treesitter for installed parsers
 vim.api.nvim_create_autocmd("FileType", {
-	pattern = require("core.settings").treesitter_deps,
+	pattern = "*",
 	callback = function(args)
-		vim.treesitter.start(args.buf)
+		-- JSONC uses the JSON grammar on nvim-treesitter's main branch.
+		local lang = vim.treesitter.language.get_lang(vim.bo[args.buf].filetype)
+		if lang and #vim.api.nvim_get_runtime_file("parser/" .. lang .. ".*", false) > 0 then
+			vim.treesitter.start(args.buf, lang)
+		end
 	end,
 })
 

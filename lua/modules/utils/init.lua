@@ -112,7 +112,7 @@ local function set_global_hl(name, foreground, background, italic)
 		fg = foreground,
 		bg = background,
 		italic = italic == true,
-		default = not vim.g.colors_name:find("catppuccin"),
+		default = not (vim.g.colors_name or ""):find("catppuccin"),
 	})
 end
 
@@ -296,8 +296,8 @@ end
 
 --- Function to recursively merge src into dst
 --- Unlike vim.tbl_deep_extend(), this function extends if the original value is a list
----@paramm dst table @Table which will be modified and appended to
----@paramm src table @Table from which values will be inserted
+---@param dst table @Table which will be modified and appended to
+---@param src table @Table from which values will be inserted
 ---@return table @Modified table
 local function tbl_recursive_merge(dst, src)
 	for key, value in pairs(src) do
@@ -318,12 +318,44 @@ end
 ---@param config table @The default config to be merged with
 ---@param user_config string @The module name used to require user config
 ---@return table @Extended config
+function M.require_optional(module)
+	local ok, result = pcall(require, module)
+	if ok then
+		return result
+	end
+	if not tostring(result):find("module '" .. module .. "' not found:", 1, true) then
+		error(result)
+	end
+end
+
 function M.extend_config(config, user_config)
-	local ok, extras = pcall(require, user_config)
-	if ok and type(extras) == "table" then
+	local extras = M.require_optional(user_config)
+	if type(extras) == "table" then
 		config = tbl_recursive_merge(config, extras)
 	end
 	return config
+end
+
+---Resolve a complete personal setup before running the template's setup.
+---Tables are merged later by load_plugin; legacy flat overrides remain supported.
+---@param module string
+---@return function
+function M.plugin_config(module)
+	local custom = M.require_optional("user.configs." .. module)
+	if custom == false then
+		return function() end
+	elseif type(custom) == "function" then
+		return custom
+	end
+	return require(module)
+end
+
+function M.get_lsp_capabilities()
+	return vim.tbl_deep_extend(
+		"force",
+		vim.lsp.protocol.make_client_capabilities(),
+		require("blink.cmp").get_lsp_capabilities({}, false)
+	)
 end
 
 ---@param plugin_name string @Module name of the plugin (used to setup itself)
@@ -333,9 +365,20 @@ end
 function M.load_plugin(plugin_name, opts, vim_plugin, setup_callback)
 	vim_plugin = vim_plugin or false
 
-	-- Get the file name of the default config
-	local fname = debug.getinfo(2, "S").source:match("[^@/\\]*.lua$")
-	local ok, user_config = pcall(require, "user.configs." .. fname:sub(0, #fname - 4))
+	local source = debug.getinfo(2, "S").source:gsub("\\", "/")
+	local module = source:match("/modules/configs/(.-)%.lua$")
+	local user_config
+	-- Personal setup functions may call load_plugin themselves; never re-enter them.
+	if not source:find("/user/configs/", 1, true) then
+		if module then
+			user_config = M.require_optional("user.configs." .. module:gsub("/", "."))
+		end
+		if user_config == nil then
+			local fname = source:match("([^/]+)%.lua$")
+			user_config = M.require_optional("user.configs." .. fname)
+		end
+	end
+	local ok = user_config ~= nil
 	if ok and vim_plugin then
 		if user_config == false then
 			-- Return early if the user explicitly requires disabling plugin setup

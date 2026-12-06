@@ -1,4 +1,8 @@
-lua/modules/plugins/custom.lua
-lua/modules/configs/custom
 result
 .omx/
+logs/
+/.venv/
+.claude/
+.codegraph/
+lua/modules/plugins/custom.lua
+lua/modules/configs/custom

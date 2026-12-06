@@ -1,5 +1,3 @@
-local util = require("lspconfig.util")
-
 return {
 	cmd = { "dprint", "lsp" },
 	filetypes = {
@@ -14,7 +12,7 @@ return {
 		"javascriptreact",
 		"typescriptreact",
 	},
-	root_dir = util.root_pattern("dprint.json", ".dprint.json", "dprint.jsonc", ".dprint.jsonc"),
+	root_markers = { "dprint.json", ".dprint.json", "dprint.jsonc", ".dprint.jsonc", ".git" },
 	single_file_support = true,
 	settings = {},
 }

@@ -1,6 +1,9 @@
 return function()
 	local null_ls = require("null-ls")
 	local btns = null_ls.builtins
+	local yamllint = require("mason.settings").current.install_root_dir
+		.. "/bin/yamllint"
+		.. (vim.fn.has("win32") == 1 and ".cmd" or "")
 
 	---Return formatter args required by `extra_args`
 	---@param formatter_name string
@@ -64,7 +67,11 @@ return function()
 		}),
         ]]
 		btns.diagnostics.yamllint.with({
+			command = yamllint,
 			args = yamllint_args,
+			runtime_condition = function()
+				return vim.fn.executable(yamllint) == 1
+			end,
 		}),
 	}
 	require("modules.utils").load_plugin("null-ls", {
@@ -73,10 +80,15 @@ return function()
 		log_level = "warn",
 		update_in_insert = false,
 		sources = sources,
-		default_timeout = require("user.settings").format_timeout,
+		default_timeout = require("core.settings").format_timeout,
 	})
 
-	-- require("completion.mason-null-ls").setup()
+	-- Install the configured linter without registering unrelated sources or formatters.
+	require("mason-null-ls").setup({
+		ensure_installed = { "yamllint" },
+		automatic_installation = false,
+		handlers = { function() end },
+	})
 
 	-- Setup usercmd to register/deregister available source(s)
 	local function _gen_completion()
@@ -104,5 +116,5 @@ return function()
 		complete = _gen_completion,
 	})
 
-	require("user.configs.completion.formatting").configure_format_on_save()
+	require("completion.formatting").configure_format_on_save()
 end

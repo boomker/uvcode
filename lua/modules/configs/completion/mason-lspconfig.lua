@@ -4,6 +4,10 @@ M.setup = function()
 	local lsp_deps = require("core.settings").lsp_deps
 	local mason_registry = require("mason-registry")
 	local mason_lspconfig = require("mason-lspconfig")
+	local wanted, configured = {}, {}
+	for _, name in ipairs(lsp_deps) do
+		wanted[name] = true
+	end
 
 	require("modules.utils").load_plugin("mason-lspconfig", {
 		ensure_installed = lsp_deps,
@@ -18,13 +22,15 @@ M.setup = function()
 		update_in_insert = false,
 	})
 
-	local capabilities = vim.lsp.protocol.make_client_capabilities()
 	local opts = {
-		capabilities = vim.tbl_deep_extend("force", capabilities, require("blink.cmp").get_lsp_capabilities({}, false)),
+		capabilities = require("modules.utils").get_lsp_capabilities(),
 	}
 	---A handler to setup all servers defined under `completion/servers/*.lua`
 	---@param lsp_name string
 	local function mason_lsp_handler(lsp_name)
+		if not wanted[lsp_name] or configured[lsp_name] then
+			return
+		end
 		-- rust_analyzer is configured using mrcjkb/rustaceanvim
 		-- warn users if they have set it up manually
 		if lsp_name == "rust_analyzer" then
@@ -42,14 +48,18 @@ please REMOVE your LSP configuration (rust_analyzer.lua) from the `servers` dire
 			return
 		end
 
-		local ok, custom_handler = pcall(require, "user.configs.lsp-servers." .. lsp_name)
-		local default_ok, default_handler = pcall(require, "completion.servers." .. lsp_name)
+		local utils = require("modules.utils")
+		local custom_handler = utils.require_optional("user.configs.lsp-servers." .. lsp_name)
+		local default_handler = utils.require_optional("completion.servers." .. lsp_name)
+		if custom_handler == false then
+			return
+		end
 		-- Use preset if there is no user definition
-		if not ok then
-			ok, custom_handler = default_ok, default_handler
+		if custom_handler == nil then
+			custom_handler = default_handler
 		end
 
-		if not ok then
+		if custom_handler == nil then
 			-- Default to use factory config for server(s) that doesn't include a spec
 			require("modules.utils").register_server(lsp_name, opts)
 		elseif type(custom_handler) == "function" then
@@ -80,6 +90,7 @@ please REMOVE your LSP configuration (rust_analyzer.lua) from the `servers` dire
 				{ title = "nvim-lspconfig" }
 			)
 		end
+		configured[lsp_name] = true
 	end
 
 	---A simplified mimic of <mason-lspconfig 1.x>'s `setup_handlers` callback.
@@ -113,6 +124,7 @@ please REMOVE your LSP configuration (rust_analyzer.lua) from the `servers` dire
 	for _, pkg in ipairs(mason_registry.get_installed_package_names()) do
 		setup_lsp_for_package(pkg)
 	end
+	mason_registry:on("package:install:success", vim.schedule_wrap(setup_lsp_for_package))
 end
 
 return M

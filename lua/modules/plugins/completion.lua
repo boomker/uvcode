@@ -1,17 +1,21 @@
 local completion = {}
+local config = require("modules.utils").plugin_config
+
+completion["mason-org/mason.nvim"] = {
+	cmd = { "Mason", "MasonInstall", "MasonUninstall", "MasonUpdate", "MasonLog" },
+	config = function()
+		require("completion.mason").setup()
+	end,
+}
 
 completion["neovim/nvim-lspconfig"] = {
 	lazy = true,
-	event = { "CursorHold", "CursorHoldI" },
-	config = require("completion.lsp"),
+	event = { "BufReadPre", "BufNewFile" },
+	config = config("completion.lsp"),
 	dependencies = {
 		{ "mason-org/mason.nvim" },
 		{ "mason-org/mason-lspconfig.nvim" },
-		{ "folke/neoconf.nvim" },
-		{
-			"Jint-lzxy/lsp_signature.nvim",
-			config = require("completion.lsp-signature"),
-		},
+		{ "saghen/blink.cmp" },
 	},
 }
 completion["nvimdev/lspsaga.nvim"] = {
@@ -31,8 +35,9 @@ completion["joechrisellis/lsp-format-modifications.nvim"] = {
 completion["nvimtools/none-ls.nvim"] = {
 	lazy = true,
 	event = { "CursorHold", "CursorHoldI" },
-	config = require("completion.null-ls"),
+	config = config("completion.null-ls"),
 	dependencies = {
+		"mason-org/mason.nvim",
 		"nvim-lua/plenary.nvim",
 		"jay-babu/mason-null-ls.nvim",
 	},
@@ -70,6 +75,11 @@ completion["zbirenbaum/copilot.lua"] = {
 			config = require("completion.copilot-cmp"),
 		},
 	},
+}
+
+completion["folke/lazydev.nvim"] = {
+	ft = "lua",
+	opts = {},
 }
 
 return completion

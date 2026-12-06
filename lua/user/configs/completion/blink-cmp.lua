@@ -18,16 +18,16 @@ return function()
 						{ "kind_icon", "kind", gap = 1 },
 						{ "source_name" },
 					},
-                    components = {
-                        label = {
-                            text = function(ctx)
-                                return require("colorful-menu").blink_components_text(ctx)
-                            end,
-                            highlight = function(ctx)
-                                return require("colorful-menu").blink_components_highlight(ctx)
-                            end,
-                        },
-                    },
+					components = {
+						label = {
+							text = function(ctx)
+								return require("colorful-menu").blink_components_text(ctx)
+							end,
+							highlight = function(ctx)
+								return require("colorful-menu").blink_components_highlight(ctx)
+							end,
+						},
+					},
 				},
 			},
 			documentation = {
@@ -38,23 +38,27 @@ return function()
 					border = "single",
 				},
 			},
-            ghost_text = {
-                enabled = true,
-                show_with_selection = true,
-                show_with_menu = true,
-            },
+			ghost_text = {
+				enabled = true,
+				show_with_selection = true,
+				show_with_menu = true,
+			},
 		},
-        term = {
-            enabled = false,
-        },
+		term = {
+			enabled = false,
+		},
 		appearance = {
-			use_nvim_cmp_as_default = false,
 			-- Set to 'mono' for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
 			nerd_font_variant = "mono",
 		},
 		sources = {
-			default = { "lsp", "path", "snippets", "buffer" },
+			default = { "lazydev", "lsp", "path", "snippets", "buffer" },
 			providers = {
+				lazydev = {
+					name = "LazyDev",
+					module = "lazydev.integrations.blink",
+					score_offset = 100,
+				},
 				--[[
 				codeium = {
 					name = "codeium",
@@ -94,7 +98,7 @@ return function()
 			},
 		},
 		snippets = { preset = "luasnip" },
-        --[[
+		--[[
         cmdline = {
             enabled = true,
             sources = function()

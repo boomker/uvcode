@@ -7,4 +7,7 @@ return function()
 			prompt = icons.ui.Telescope .. " ",
 		},
 	})
+	if require("core.settings").search_backend == "fzf" then
+		require("fzf-lua").register_ui_select()
+	end
 end

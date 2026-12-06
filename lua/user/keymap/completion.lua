@@ -44,8 +44,18 @@ mappings["lsp"] = function(buf)
 		["n|gh"] = map_callback(function()
 			vim.lsp.buf.signature_help()
 		end):with_desc("lsp: Signature help"),
-		["n|gR"] = map_cr("Glance references"):with_silent():with_buffer(buf):with_desc("lsp: Show reference"),
-		["n|<Leader>ru"] = map_cr("Glance references"):with_silent():with_buffer(buf):with_desc("lsp: Show reference"),
+		["n|gR"] = map_callback(function()
+				require("keymap.helpers").picker("lsp_references")
+			end)
+			:with_silent()
+			:with_buffer(buf)
+			:with_desc("lsp: Show reference"),
+		["n|<Leader>ru"] = map_callback(function()
+				require("keymap.helpers").picker("lsp_references")
+			end)
+			:with_silent()
+			:with_buffer(buf)
+			:with_desc("lsp: Show reference"),
 		-- ["n|<Leader>rn"] = map_cr("lua vim.lsp.buf.rename()"):with_buffer(buf):with_desc("lsp: Rename in file range"),
 		["n|<Leader>rn"] = map_cr("Lspsaga rename")
 			:with_silent()
@@ -65,9 +75,16 @@ mappings["lsp"] = function(buf)
 			:with_silent()
 			:with_buffer(buf)
 			:with_desc("lsp: Code action for cursor"),
-		["n|gd"] = map_cr("Glance definitions"):with_silent():with_buffer(buf):with_desc("lsp: Preview definition"),
+		["n|gd"] = map_callback(function()
+				require("keymap.helpers").picker("lsp_definitions")
+			end)
+			:with_silent()
+			:with_buffer(buf)
+			:with_desc("lsp: Preview definition"),
 		["n|gD"] = map_cr("Lspsaga goto_definition"):with_silent():with_buffer(buf):with_desc("lsp: Goto definition"),
-		["n|gm"] = map_cr("Glance implementations")
+		["n|gm"] = map_callback(function()
+				require("keymap.helpers").picker("lsp_implementations")
+			end)
 			:with_silent()
 			:with_buffer(buf)
 			:with_desc("lsp: Show implementation"),

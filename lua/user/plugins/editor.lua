@@ -76,26 +76,6 @@ editor["brenton-leighton/multiple-cursors.nvim"] = {
 	},
 }
 
--- === overwrite plugins config -- ===
-editor["sindrets/diffview.nvim"] = {
-	lazy = true,
-	cmd = { "DiffviewOpen", "DiffviewClose" },
-	keys = {},
-	config = require("user.configs.editor.diffview"),
-}
-
-editor["m4xshen/autoclose.nvim"] = {
-	lazy = true,
-	event = "InsertEnter",
-	config = require("user.configs.editor.autoclose"),
-}
-
-editor["folke/flash.nvim"] = {
-	lazy = true,
-	event = { "CursorHold", "CursorHoldI" },
-	config = require("user.configs.editor.flash"),
-}
-
 --[[
 editor["smoka7/hop.nvim"] = {
 	lazy = true,
