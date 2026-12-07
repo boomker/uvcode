@@ -1,4 +1,5 @@
 local M = {}
+local with_hidden_cursor = require("user.flash_cursor")
 
 local function valid(picker)
 	return picker.manager
@@ -76,7 +77,7 @@ function M.options(picker)
 			reuse = "none",
 			distance = false,
 			format = function(ctx)
-				return { { ctx.match.label .. (ctx.match.label2 or ""), ctx.hl_group } }
+				return { { ctx.match.label .. (ctx.match.label2 or ""), "FlashLabel" } }
 			end,
 		},
 		highlight = { backdrop = false, matches = false },
@@ -109,7 +110,7 @@ function M.options(picker)
 			end
 			-- Large windows keep every visible entry reachable with two keys.
 			state:hide()
-			require("flash").jump(vim.tbl_extend("force", opts, {
+			with_hidden_cursor(require("flash").jump, vim.tbl_extend("force", opts, {
 				matcher = function(win)
 					return vim.tbl_filter(function(candidate)
 						return candidate.win == win and candidate.label == match.label
@@ -133,7 +134,7 @@ function M.jump(prompt_bufnr)
 	if not picker or #M.matches(picker) == 0 then
 		return
 	end
-	require("flash").jump(M.options(picker))
+	with_hidden_cursor(require("flash").jump, M.options(picker))
 end
 
 return M

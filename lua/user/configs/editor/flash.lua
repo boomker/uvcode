@@ -1,23 +1,24 @@
 return function()
 	local flash = require("flash")
+	local with_hidden_cursor = require("user.flash_cursor")
 	vim.keymap.set({ "n", "x", "o" }, "ff", function()
-		flash.jump({
+		with_hidden_cursor(flash.jump, {
 			search = { forward = true, wrap = false, multi_window = false },
 		})
 	end, { desc = "Flash: forward jump" })
 
 	vim.keymap.set({ "n", "x", "o" }, "fk", function()
-		flash.jump({
+		with_hidden_cursor(flash.jump, {
 			search = { forward = false, wrap = false, multi_window = false },
 		})
 	end, { desc = "Flash: backward jump" })
 
 	vim.keymap.set({ "n", "x", "o" }, "fs", function()
-		flash.treesitter()
+		with_hidden_cursor(flash.treesitter)
 	end, { desc = "Flash: Treesitter" })
 
 	vim.keymap.set({ "n", "x", "o" }, "fl", function()
-		flash.jump({
+		with_hidden_cursor(flash.jump, {
 			search = { mode = "search", max_length = 0 },
 			label = { after = { 0, 0 } },
 			pattern = "^",
@@ -25,7 +26,7 @@ return function()
 	end, { desc = "Flash: Jump to a line" })
 
 	vim.keymap.set("n", "fw", function()
-		flash.jump({
+		with_hidden_cursor(flash.jump, {
 			search = {
 				mode = function(str)
 					return "\\<" .. str
@@ -35,7 +36,7 @@ return function()
 	end, { desc = "Flash: Jump to beginning of words only" })
 
 	vim.keymap.set("n", "fd", function()
-		flash.jump({
+		with_hidden_cursor(flash.jump, {
 			action = function(match, state)
 				vim.api.nvim_win_call(match.win, function()
 					vim.api.nvim_win_set_cursor(match.win, match.pos)
@@ -147,7 +148,7 @@ return function()
 			---field match Flash.Match
 			---type fun(opts:Flash.Format): string[][]
 			format = function(opts)
-				return { { opts.match.label, opts.hl_group } }
+				return { { opts.match.label, "FlashLabel" } }
 			end,
 		},
 		highlight = {

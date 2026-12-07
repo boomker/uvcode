@@ -178,7 +178,7 @@ return function()
 						italic = true,
 						underline = true,
 					},
-					FlashLabel = { bg = cp.none, fg = "#ff007c", bold = true },
+					FlashLabel = { bg = cp.none, fg = "#ff007c", ctermfg = 198, bold = true },
 					FlashBackdrop = { bg = cp.none, fg = "#6c7086" },
 
 					-- For treesitter
